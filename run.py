@@ -3,8 +3,9 @@
 Entry point for the FS25 Settings Manager.
 
 Usage:
-    python run.py                      # auto-detect FS25 directory
+    python run.py                      # launch GUI (default)
     python run.py --dir /path/to/FS25  # specify FS25 documents directory
+    python run.py --cli                # use terminal (command-line) mode instead
 """
 import argparse
 import sys
@@ -21,11 +22,20 @@ def main() -> None:
         help="Path to your FarmingSimulator2025 documents directory",
         default=None,
     )
+    parser.add_argument(
+        "--cli",
+        action="store_true",
+        help="Run in terminal (command-line) mode instead of the GUI",
+    )
     args = parser.parse_args()
 
     try:
-        from fs25_manager.main import run
-        run(fs25_dir_override=args.dir)
+        if args.cli:
+            from fs25_manager.main import run
+            run(fs25_dir_override=args.dir)
+        else:
+            from fs25_manager.gui_app import run_gui
+            run_gui(fs25_dir_override=args.dir)
     except KeyboardInterrupt:
         print("\nAborted.")
         sys.exit(0)
